@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>Myanmar Seismic Atlas</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><p class="eyebrow">A GEOLOGICAL EXPLORER</p><p class="brand-name">Myanmar <span>Seismic Atlas</span></p></div>
+      </header>
+
+      <section class="intro">
+        <div class="section-tag"><span class="pulse"></span> DATA EXPLORER <span class="tag-number">01 / MYANMAR</span></div>
+        <h1>A landscape<br> in <em>motion.</em></h1>
+        <p>Explore recorded earthquakes and active faults in Myanmar and the surrounding region.</p>
+        <div class="period"><span class="period-icon">↗</span><div><span>OBSERVATION PERIOD</span><strong id="period">28 Mar 2025 — loading</strong></div></div>
+      </section>
+
+      <section class="overview">
+        <div class="section-heading"><h2>At a glance</h2><span>USGS + GEM</span></div>
+        <div class="stats">
+          <div><strong id="event-count">—</strong><span>EARTHQUAKES</span></div>
+          <div><strong id="fault-count">—</strong><span>FAULT FEATURES</span></div>
+          <div><strong id="max-mag">—</strong><span>MAX MAGNITUDE</span></div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="section-heading"><h2>Map layers</h2><span>TOGGLE TO EXPLORE</span></div>
+        <label class="layer-row"><span><i class="legend-dot"></i><b>Earthquakes</b><small>USGS earthquake catalog</small></span><input id="toggle-events" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+        <label class="layer-row"><span><i class="legend-line"></i><b>Active faults</b><small>GEM Global Active Faults</small></span><input id="toggle-faults" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+        <label class="filter-label" for="magnitude">MINIMUM MAGNITUDE <span id="visible-count">—</span></label>
+        <select id="magnitude"><option value="all">All magnitudes</option><option value="4">Magnitude 4.0+</option><option value="5">Magnitude 5.0+</option><option value="6">Magnitude 6.0+</option><option value="7">Magnitude 7.0+</option></select>
+        <p class="map-key"><span class="key-circles" aria-hidden="true"><i></i><i></i><i></i></span> Circle size represents earthquake magnitude.</p>
+      </section>
+
+      <section class="downloads">
+        <div class="section-heading"><h2>Get the data</h2><span>GEOJSON</span></div>
+        <a href="data/earthquakes.geojson" download>Earthquake catalog <span>↓</span></a>
+        <a href="data/active-faults.geojson" download>Active fault traces <span>↓</span></a>
+        <p>Snapshot, not a live feed. Includes Myanmar and nearby areas (9.5–28.55°N, 92–101.5°E). Faults intersecting this region are shown in full.</p>
+      </section>
+      <details id="sources" class="source-notes">
+        <summary><span><b>About this map</b><small>Sources, methods &amp; limitations</small></span><span class="details-icon" aria-hidden="true"></span></summary>
+        <div class="source-content">
+          <p>Earthquakes: <a href="https://earthquake.usgs.gov/fdsnws/event/1/">USGS Earthquake Catalog</a>. Faults: <a href="https://github.com/GEMScienceTools/gem-global-active-faults">GEM Global Active Faults Database</a>, Styron &amp; Pagani (2020), <a href="https://doi.org/10.1177/8755293020944182">doi:10.1177/8755293020944182</a>, CC BY-SA.</p>
+          <p>Boundary: <a href="https://www.geoboundaries.org/">geoBoundaries</a>, based on <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, CC BY-SA 2.0. Locations and fault traces are approximate; this map is not a hazard forecast.</p>
+          <p>See <a href="README.md">data notes</a> for methodology and refresh instructions.</p>
+        </div>
+      </details>
+      <footer>BUILT WITH OPEN DATA <span>✳</span> USGS + GEM</footer>
+    </aside>
+
+    <section class="map-area" aria-label="Interactive earthquake and fault map">
+      <div id="map"></div>
+      <div class="map-top"><div><span class="map-kicker">FIELD NOTES / 01</span><strong>Myanmar &amp; its fault systems</strong></div><div class="map-badge"><span></span> INTERACTIVE MAP</div></div>
+      <div id="status" class="status" role="status">Loading map data…</div>
+      <div id="tile-status" class="status tile-status" role="status"></div>
+      <div class="map-caption">MYANMAR <span> / </span> 21° N, 96° E</div>
+    </section>
+  </main>
+</body>
+</html>
